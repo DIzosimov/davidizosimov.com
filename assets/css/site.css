@@ -2213,6 +2213,25 @@ body.izo {
 .next-project:hover .next-project-arrow { background: var(--dk-text); color: var(--ink); }
 .text-link { color: var(--accent-light); }
 
+/* v3.5: who and what, readable at a glance above the mantra. */
+.hero-id {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 6px clamp(12px, 1.2vw, 18px);
+  margin: 0 0 clamp(18px, 2vw, 30px);
+  font-size: clamp(1.35rem, 2.1vw, 2.15rem);
+  font-weight: 700; line-height: 1.05; letter-spacing: -.03em;
+}
+.hero-id-name { color: var(--accent-light); }
+.hero-id-role { color: #fff; }
+@media (max-width: 600px) {
+  .hero-id-name { flex-basis: 100%; }
+}
+.hero-id-place {
+  padding: 6px 9px 5px; border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .06);
+  color: rgba(255, 255, 255, .86); font-size: 12px; letter-spacing: .06em; align-self: center;
+}
+
 /* ------------------------------------------------------ reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
