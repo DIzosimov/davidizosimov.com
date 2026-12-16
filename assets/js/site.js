@@ -938,3 +938,22 @@
   requestFrame();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(requestFrame);
 })();
+
+/* Statement indent: the big statement's first line starts just after its
+   section label ("S.01 / Vision"), however wide that label is, instead of at
+   a fixed 150px. Only while the label sits beside the text (wide screens). */
+(function () {
+  'use strict';
+  var fit = function () {
+    document.querySelectorAll('.statement').forEach(function (st) {
+      var label = st.querySelector('.label');
+      if (!label) return;
+      var beside = getComputedStyle(label).position === 'absolute';
+      st.style.setProperty('--label-indent', beside ? Math.ceil(label.getBoundingClientRect().width + 22) + 'px' : '0px');
+    });
+  };
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  var t = null;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 120); }, { passive: true });
+})();
