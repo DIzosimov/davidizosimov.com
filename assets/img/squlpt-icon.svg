@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="1000" viewBox="0 0 1380 1000">
+  <!-- the Squlpt icon (squlpt.se/favicon.ico), redrawn as shapes so it stays sharp -->
+  <rect width="1380" height="1000" fill="#171412"/>
+  <g transform="translate(490 300) scale(1.5625)"><circle cx="128" cy="128" r="128" fill="#f0ebe5"/><circle cx="128" cy="128" r="105.55" fill="none" stroke="#c1bcb8" stroke-width="4.65"/><circle cx="84.88" cy="84.88" r="33.5" fill="#282421"/><circle cx="171.12" cy="84.88" r="33.5" fill="#7c7873"/><circle cx="84.88" cy="171.12" r="33.5" fill="#918c88"/><circle cx="171.12" cy="171.12" r="33.5" fill="#282421"/></g>
+</svg>

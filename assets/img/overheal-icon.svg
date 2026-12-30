@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="1000" viewBox="0 0 1380 1000">
+  <!-- the Overheal icon (web/src/app/icon.svg) on its own background colour -->
+  <rect width="1380" height="1000" fill="#0e1114"/>
+  <g transform="translate(450.57 255.49) scale(15.6364)" fill="none"><path d="M14.5 9a9.5 9.5 0 1 1 0 19a9.5 9.5 0 1 1 0-19" stroke="#6ccbbf" stroke-width="2.75" stroke-linecap="round"/><path d="M14.5 9c3.6 0 6.6-1.2 8.8-3.4" stroke="#e8b45e" stroke-width="2.75" stroke-linecap="round"/><path d="M25.4 1.9a1.6 1.6 0 1 1 0 3.2a1.6 1.6 0 1 1 0-3.2Z" fill="#e8b45e"/></g>
+</svg>
