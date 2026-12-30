@@ -701,14 +701,6 @@ a.brand:hover .brand-mark { padding-inline: 12px; }
   gap: 22px;
   text-align: right;
 }
-.hero-counter { display: grid; justify-items: end; gap: 6px; }
-.hero-counter .mono { color: rgba(255, 255, 255, .72); }
-.hero-counter-num {
-  font-size: clamp(2.6rem, 4.4vw, 4rem);
-  font-weight: 700;
-  line-height: .9;
-  letter-spacing: -.05em;
-}
 
 /* Rotating "scroll to explore" badge. */
 .scroll-badge {
@@ -768,7 +760,7 @@ a.brand:hover .brand-mark { padding-inline: 12px; }
 
 @media (max-width: 860px) {
   .hero-inner { grid-template-columns: 1fr; }
-  .hero-side, .hero-counter { justify-items: start; text-align: left; }
+  .hero-side { justify-items: start; text-align: left; }
   .scroll-badge { display: none; }
 }
 
@@ -871,8 +863,6 @@ a.brand:hover .brand-mark { padding-inline: 12px; }
   font-size: clamp(1.2rem, 1.7vw, 1.6rem); font-weight: 700; line-height: 1.15; letter-spacing: -.03em;
 }
 .fact-list li::before { content: ""; position: absolute; left: 2px; top: .42em; width: 9px; height: 9px; border-radius: 2px; background: var(--accent); }
-/* "(reading & porting)" after a language: quieter, and never split over two lines. */
-.fact-aside { color: var(--muted); font-size: max(13px, .64em); font-weight: 500; letter-spacing: -.01em; white-space: nowrap; }
 /* Skills & tools: a full-width row under the other facts, its list in three columns.
    Columns follow their longest item, so two-word skills stay on one line. */
 .facts .fact--wide { grid-column: 1 / -1; border-right: 0; }
