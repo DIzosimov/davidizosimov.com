@@ -7,26 +7,26 @@
 		<meta name="color-scheme" content="dark">
 	<meta name="darkreader-lock">
 	<script>document.documentElement.classList.add('js');</script>
-	<title>Monster Hunter - David Izosimov, Game Programmer</title>
+	<title>Monster Hunter - David Izosimov, AI Engineer</title>
 <meta name="description" content="An AR monster-collecting game for LiDAR iPhones. Jelly monsters hide behind the real cups, books and laptops around you and peek out to be caught. Back home they earn income in an idle den with helpers, a talent tree and 18 species to unlock.">
 <link rel="canonical" href="https://www.davidizosimov.com/projects/monster-hunter/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="David Izosimov">
-<meta property="og:title" content="Monster Hunter - David Izosimov, Game Programmer">
+<meta property="og:title" content="Monster Hunter - David Izosimov, AI Engineer">
 <meta property="og:description" content="An AR monster-collecting game for LiDAR iPhones. Jelly monsters hide behind the real cups, books and laptops around you and peek out to be caught. Back home they earn income in an idle den with helpers, a talent tree and 18 species to unlock.">
 <meta property="og:url" content="https://www.davidizosimov.com/projects/monster-hunter/">
 <meta property="og:image" content="https://www.davidizosimov.com/assets/img/monsterhunter-den.webp">
 <meta property="og:image:alt" content="Monster Hunter idle den: a big green jelly monster in front of a crowd of colourful smaller monsters, with a Hunt radar button.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Monster Hunter - David Izosimov, Game Programmer">
+<meta name="twitter:title" content="Monster Hunter - David Izosimov, AI Engineer">
 <meta name="twitter:description" content="An AR monster-collecting game for LiDAR iPhones. Jelly monsters hide behind the real cups, books and laptops around you and peek out to be caught. Back home they earn income in an idle den with helpers, a talent tree and 18 species to unlock.">
 <meta name="twitter:image" content="https://www.davidizosimov.com/assets/img/monsterhunter-den.webp">
 <link rel="icon" href="/favicon-32.png" sizes="32x32">
 <link rel="icon" href="/favicon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=3.5.0">
+<link rel="stylesheet" href="/assets/css/site.css?v=3.6.0">
 </head>
 <body class="izo is-subpage">
 
@@ -41,9 +41,9 @@
 	<nav class="header-nav" aria-label="Sections">
 					<a href="/#about"><span class="roll"><span>Vision</span></span></a>
 					<a href="/#work"><span class="roll"><span>Work</span></span></a>
-					<a href="/#experience"><span class="roll"><span>Experience</span></span></a>
-					<a href="/#how-i-work"><span class="roll"><span>How I work</span></span></a>
 					<a href="/#agentic-os"><span class="roll"><span>Agentic OS</span></span></a>
+					<a href="/#how-i-work"><span class="roll"><span>How I work</span></span></a>
+					<a href="/#experience"><span class="roll"><span>Experience</span></span></a>
 					<a href="/#web"><span class="roll"><span>Web projects</span></span></a>
 					<a href="/#contact"><span class="roll"><span>Contact</span></span></a>
 				<a href="/assets/cv/David-Izosimov-CV.pdf" target="_blank" rel="noopener"><span class="roll"><span>CV</span></span></a>
@@ -74,9 +74,9 @@
 						</a>
 					</li>
 									<li style="--i:2">
-						<a href="/#experience">
+						<a href="/#agentic-os">
 							<span class="menu-num">S.03</span>
-							<span class="menu-label">Experience</span>
+							<span class="menu-label">Agentic OS</span>
 							<span class="menu-arrow"><span class="swap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></span>
 						</a>
 					</li>
@@ -88,9 +88,9 @@
 						</a>
 					</li>
 									<li style="--i:4">
-						<a href="/#agentic-os">
+						<a href="/#experience">
 							<span class="menu-num">S.05</span>
-							<span class="menu-label">Agentic OS</span>
+							<span class="menu-label">Experience</span>
 							<span class="menu-arrow"><span class="swap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></span>
 						</a>
 					</li>
@@ -173,18 +173,18 @@
 						<span class="label-num">01</span>
 						<h2 data-split>The idea</h2>
 																					<p data-reveal>I wanted a game where the software reacts to the physical room you are standing in. Many AR games place a model on a detected table or floor. In Monster Hunter the monsters actually use your furniture: they duck behind a mug, and an ear pokes out over the top.</p>
-																														</section>
+																																										</section>
 									<section class="dive-section">
 						<span class="label-num">02</span>
 						<h2 data-split>How the hiding works</h2>
 																					<p data-reveal>AR Foundation gives me a LiDAR depth map of the room. On each scan I sample rows of it across the lower and middle of the view and look for <em>silhouette edges</em>: places where depth suddenly jumps from near to far. A near stretch between a left edge and a right edge, narrower than a threshold, is treated as one small object, and the monster is placed behind its middle.</p>
 															<p data-reveal>Before a monster appears, a body-evidence check samples points around where its body would be and compares them against the depth map: enough of it must be behind the cover, and nothing may be showing on the wrong side. The candidate spot has to hold for half a second of scans before anything spawns.</p>
-																										<ul data-reveal>
+																																<ul data-reveal>
 																	<li>Peeks move sideways across the silhouette instead of walking through the front of the object toward the camera.</li>
 																	<li>Smaller monsters are chosen for smaller cover, like a cup or a can.</li>
 																	<li>Monsters you have walked away from give up their slot, so new spawns follow you into the next room.</li>
 															</ul>
-																				<figure class="dive-figure" data-reveal>
+																										<figure class="dive-figure" data-reveal>
 									<img src="/assets/img/monsterhunter-catch.webp" width="645" height="403" alt="Catching a new species. The reveal card plays after a monster is tapped out of its hiding spot." loading="lazy" decoding="async">
 									<figcaption>Catching a new species. The reveal card plays after a monster is tapped out of its hiding spot.</figcaption>
 								</figure>
@@ -195,22 +195,22 @@
 																					<p data-reveal><strong>Depth is noisy at exactly the places I care about.</strong> Object edges produce mixed depth samples. I reject any 3&times;3 neighbourhood that disagrees too much, and the edge finder expects gaps of unknown depth around a real edge instead of failing on them.</p>
 															<p data-reveal><strong>You can&rsquo;t see behind things.</strong> Clear space beside a cup doesn&rsquo;t prove the space behind it is empty, so hidden space is treated as inferred, not verified. I prototyped the geometry first in a small Python ray-casting model of a laptop and a wall, testing the evidence rules at different camera heights and distances, then wrote the rules in C#.</p>
 															<p data-reveal><strong>Fun beats strict.</strong> Strict hiding rules mean fewer spawns. For small cover I relaxed them on purpose: half the body covered is enough, and up to two visible samples are allowed, because an ear or the top of a head showing over a mug is part of the fun.</p>
-																														</section>
+																																										</section>
 									<section class="dive-section">
 						<span class="label-num">04</span>
 						<h2 data-split>The idle economy</h2>
 																					<p data-reveal>Idle games deal in huge numbers, so I wrote a Big number type (mantissa &times; 10<sup>exponent</sup>) for prices and income. To balance 18 species, I built a headless simulator that runs the real economy code day by day with a simulated player: three check-ins a day, a 15-minute hunt each time, and a buyer that always picks the best upgrade. A tuning script binary-searches each unlock price until every species arrives on its target day, giving an S-shaped progression curve.</p>
 															<p data-reveal>The depth, peek, economy and save code are covered by edit-mode unit tests.</p>
-																														</section>
+																																										</section>
 							</div>
 
-			<a class="next-project" href="/projects/telemetry/" data-reveal>
+			<a class="next-project" href="/projects/overheal/" data-reveal>
 				<span class="mono next-project-label">Next project</span>
 				<span class="next-project-row">
-					<span class="next-project-title">Gameplay Telemetry</span>
+					<span class="next-project-title">Overheal</span>
 					<span class="next-project-arrow" aria-hidden="true"><span class="swap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></span>
 				</span>
-				<span class="mono project-meta"><span class="nb">Unreal Engine 5</span> · <span class="nb">C++ · Python</span> · <span class="nb">Team of 5</span></span>
+				<span class="mono project-meta"><span class="nb">FastAPI · Next.js</span> · <span class="nb">Python · Rust · TypeScript</span> · <span class="nb">Solo</span></span>
 			</a>
 		</div>
 	</div>
@@ -278,9 +278,9 @@
 				<span class="mono">Explore</span>
 									<a href="/#about"><span class="roll"><span>Vision</span></span></a>
 									<a href="/#work"><span class="roll"><span>Work</span></span></a>
-									<a href="/#experience"><span class="roll"><span>Experience</span></span></a>
-									<a href="/#how-i-work"><span class="roll"><span>How I work</span></span></a>
 									<a href="/#agentic-os"><span class="roll"><span>Agentic OS</span></span></a>
+									<a href="/#how-i-work"><span class="roll"><span>How I work</span></span></a>
+									<a href="/#experience"><span class="roll"><span>Experience</span></span></a>
 									<a href="/#web"><span class="roll"><span>Web projects</span></span></a>
 									<a href="/#contact"><span class="roll"><span>Contact</span></span></a>
 							</nav>
@@ -322,7 +322,7 @@
 </div>
 <div class="fps" aria-hidden="true">FPS --</div>
 
-<script src="/assets/js/site.js?v=3.5.0"></script>
+<script src="/assets/js/site.js?v=3.6.0"></script>
 </body>
 </html>
 	

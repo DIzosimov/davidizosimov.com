@@ -833,6 +833,74 @@
     }
   });
 
+  /* ---------------------------------------------- before/after slider */
+
+  // Drag anywhere on the picture, or use the arrow keys: a range input is the
+  // real control and --x carries the split to the CSS. The first time it comes
+  // into view the edit wipes in once, which also shows that it moves.
+  document.querySelectorAll('[data-compare]').forEach(function (box) {
+    var range = box.querySelector('.compare-range');
+    var press = null;       // where the pointer went down; null when nothing is held
+    var dragging = false;
+    var touched = false;
+    var sweep = null;
+
+    var place = function (x) { box.style.setProperty('--x', x.toFixed(2) + '%'); };
+    var set = function (x) {
+      touched = true;
+      if (sweep !== null) {
+        cancelAnimationFrame(sweep);
+        sweep = null;
+      }
+      place(x);
+      range.value = String(x);
+      range.setAttribute('aria-valuetext', Math.round(x) + '% before, ' + Math.round(100 - x) + '% after');
+    };
+    var follow = function (e) {
+      var r = box.getBoundingClientRect();
+      set(clamp((e.clientX - r.left) / r.width * 100, 0, 100));
+    };
+
+    box.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      press = { x: e.clientX, y: e.clientY };
+      dragging = e.pointerType !== 'touch';
+      box.setPointerCapture(e.pointerId);
+      if (dragging) follow(e);
+    });
+    box.addEventListener('pointermove', function (e) {
+      if (!press) return;
+      // A finger may only be scrolling past, so it has to move sideways first.
+      var dx = Math.abs(e.clientX - press.x);
+      if (!dragging) dragging = dx > 6 && dx > Math.abs(e.clientY - press.y);
+      if (dragging) follow(e);
+    });
+    box.addEventListener('pointerup', function (e) {
+      if (press) follow(e);   // a tap counts too; a scroll ends in pointercancel
+      press = null;
+    });
+    box.addEventListener('pointercancel', function () { press = null; });
+    range.addEventListener('input', function () { set(parseFloat(range.value)); });
+
+    if (hasIO && !reduced) {
+      place(100);
+      var seen = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        seen.disconnect();
+        if (touched) return;
+        var start = null;
+        var step = function (now) {
+          if (start === null) start = now;
+          var p = clamp((now - start) / 1500, 0, 1);
+          place(100 - 50 * (1 - Math.pow(1 - p, 4)));
+          sweep = p < 1 ? requestAnimationFrame(step) : null;
+        };
+        sweep = requestAnimationFrame(step);
+      }, { threshold: 0.5 });
+      seen.observe(box);
+    }
+  });
+
   /* ------------------------------------------------------ footer year */
 
   var year = document.querySelector('[data-year]');

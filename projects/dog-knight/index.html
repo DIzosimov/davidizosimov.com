@@ -7,26 +7,26 @@
 		<meta name="color-scheme" content="dark">
 	<meta name="darkreader-lock">
 	<script>document.documentElement.classList.add('js');</script>
-	<title>Dog Knight - David Izosimov, Game Programmer</title>
+	<title>Dog Knight - David Izosimov, AI Engineer</title>
 <meta name="description" content="A browser-playable action RPG about a dog knight on a quest for the biggest bone. Built in Unity by a team of five at Forsbergs Skola and published on itch.io.">
 <link rel="canonical" href="https://www.davidizosimov.com/projects/dog-knight/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="David Izosimov">
-<meta property="og:title" content="Dog Knight - David Izosimov, Game Programmer">
+<meta property="og:title" content="Dog Knight - David Izosimov, AI Engineer">
 <meta property="og:description" content="A browser-playable action RPG about a dog knight on a quest for the biggest bone. Built in Unity by a team of five at Forsbergs Skola and published on itch.io.">
 <meta property="og:url" content="https://www.davidizosimov.com/projects/dog-knight/">
 <meta property="og:image" content="https://www.davidizosimov.com/assets/img/dogknight-gameplay-poster.webp">
 <meta property="og:image:alt" content="Dog Knight gameplay: the dog knight swings his sword through a crowd of skeletons, with the item bar, health and XP at the bottom.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Dog Knight - David Izosimov, Game Programmer">
+<meta name="twitter:title" content="Dog Knight - David Izosimov, AI Engineer">
 <meta name="twitter:description" content="A browser-playable action RPG about a dog knight on a quest for the biggest bone. Built in Unity by a team of five at Forsbergs Skola and published on itch.io.">
 <meta name="twitter:image" content="https://www.davidizosimov.com/assets/img/dogknight-gameplay-poster.webp">
 <link rel="icon" href="/favicon-32.png" sizes="32x32">
 <link rel="icon" href="/favicon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=3.5.0">
+<link rel="stylesheet" href="/assets/css/site.css?v=3.6.0">
 </head>
 <body class="izo is-subpage">
 
@@ -41,9 +41,9 @@
 	<nav class="header-nav" aria-label="Sections">
 					<a href="/#about"><span class="roll"><span>Vision</span></span></a>
 					<a href="/#work"><span class="roll"><span>Work</span></span></a>
-					<a href="/#experience"><span class="roll"><span>Experience</span></span></a>
-					<a href="/#how-i-work"><span class="roll"><span>How I work</span></span></a>
 					<a href="/#agentic-os"><span class="roll"><span>Agentic OS</span></span></a>
+					<a href="/#how-i-work"><span class="roll"><span>How I work</span></span></a>
+					<a href="/#experience"><span class="roll"><span>Experience</span></span></a>
 					<a href="/#web"><span class="roll"><span>Web projects</span></span></a>
 					<a href="/#contact"><span class="roll"><span>Contact</span></span></a>
 				<a href="/assets/cv/David-Izosimov-CV.pdf" target="_blank" rel="noopener"><span class="roll"><span>CV</span></span></a>
@@ -74,9 +74,9 @@
 						</a>
 					</li>
 									<li style="--i:2">
-						<a href="/#experience">
+						<a href="/#agentic-os">
 							<span class="menu-num">S.03</span>
-							<span class="menu-label">Experience</span>
+							<span class="menu-label">Agentic OS</span>
 							<span class="menu-arrow"><span class="swap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></span>
 						</a>
 					</li>
@@ -88,9 +88,9 @@
 						</a>
 					</li>
 									<li style="--i:4">
-						<a href="/#agentic-os">
+						<a href="/#experience">
 							<span class="menu-num">S.05</span>
-							<span class="menu-label">Agentic OS</span>
+							<span class="menu-label">Experience</span>
 							<span class="menu-arrow"><span class="swap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></span>
 						</a>
 					</li>
@@ -181,11 +181,11 @@
 						<h2 data-split>The project</h2>
 																					<p data-reveal>Dog Knight is a short action RPG you play with keyboard and mouse: move with WASD, aim and swing with the mouse, dash, drink potions, and pick up, equip and drop gear on the way to the boss.</p>
 															<p data-reveal>We split the work into clear areas of ownership: level design, boss design, NPC and enemy AI, and systems. I owned the boss and most of the systems layer, which meant my code sat between almost everyone else&rsquo;s.</p>
-																														</section>
+																																										</section>
 									<section class="dive-section">
 						<span class="label-num">02</span>
 						<h2 data-split>What I built</h2>
-																			<ul data-reveal>
+																									<ul data-reveal>
 																	<li><strong>The boss.</strong> Designed and programmed the boss encounter the game builds up to.</li>
 																	<li><strong>Item system.</strong> The data behind every pickup, potion and piece of equipment.</li>
 																	<li><strong>Inventory.</strong> Picking up, equipping (right click), dropping (Shift + right click) and using potions (Q), with its own panel on I.</li>
@@ -194,21 +194,21 @@
 																	<li><strong>Asset design</strong> for the game.</li>
 																	<li><strong>The team&rsquo;s GitHub.</strong> Set up and ran our repository and branching workflow, so five people could work in one Unity project in parallel.</li>
 															</ul>
-																	</section>
+																							</section>
 									<section class="dive-section">
 						<span class="label-num">03</span>
 						<h2 data-split>Why it matters</h2>
 																					<p data-reveal>Inventory, items and stats sit underneath everything else in an RPG: the boss drops loot, enemies hit against your stats, and the UI reads all of it. Owning them meant my code was what the rest of the team built on.</p>
-																														</section>
+																																										</section>
 							</div>
 
-			<a class="next-project" href="/projects/monster-hunter/" data-reveal>
+			<a class="next-project" href="/projects/hollow-maze/" data-reveal>
 				<span class="mono next-project-label">Next project</span>
 				<span class="next-project-row">
-					<span class="next-project-title">Monster Hunter</span>
+					<span class="next-project-title">Hollow Maze</span>
 					<span class="next-project-arrow" aria-hidden="true"><span class="swap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></span>
 				</span>
-				<span class="mono project-meta"><span class="nb">Unity 6</span> · <span class="nb">C#</span> · <span class="nb">Solo</span></span>
+				<span class="mono project-meta"><span class="nb">Unreal Engine 5</span> · <span class="nb">C++</span> · <span class="nb">Team of 4</span></span>
 			</a>
 		</div>
 	</div>
@@ -276,9 +276,9 @@
 				<span class="mono">Explore</span>
 									<a href="/#about"><span class="roll"><span>Vision</span></span></a>
 									<a href="/#work"><span class="roll"><span>Work</span></span></a>
-									<a href="/#experience"><span class="roll"><span>Experience</span></span></a>
-									<a href="/#how-i-work"><span class="roll"><span>How I work</span></span></a>
 									<a href="/#agentic-os"><span class="roll"><span>Agentic OS</span></span></a>
+									<a href="/#how-i-work"><span class="roll"><span>How I work</span></span></a>
+									<a href="/#experience"><span class="roll"><span>Experience</span></span></a>
 									<a href="/#web"><span class="roll"><span>Web projects</span></span></a>
 									<a href="/#contact"><span class="roll"><span>Contact</span></span></a>
 							</nav>
@@ -320,7 +320,7 @@
 </div>
 <div class="fps" aria-hidden="true">FPS --</div>
 
-<script src="/assets/js/site.js?v=3.5.0"></script>
+<script src="/assets/js/site.js?v=3.6.0"></script>
 </body>
 </html>
 	

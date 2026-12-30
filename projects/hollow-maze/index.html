@@ -7,26 +7,26 @@
 		<meta name="color-scheme" content="dark">
 	<meta name="darkreader-lock">
 	<script>document.documentElement.classList.add('js');</script>
-	<title>Hollow Maze - David Izosimov, Game Programmer</title>
+	<title>Hollow Maze - David Izosimov, AI Engineer</title>
 <meta name="description" content="A two-player online co-op escape game in a lantern-lit stone maze, built in Unreal Engine 5 and C++ by a team of four. One player hosts, the other joins from a server browser or by IP, and they work through the maze together.">
 <link rel="canonical" href="https://www.davidizosimov.com/projects/hollow-maze/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="David Izosimov">
-<meta property="og:title" content="Hollow Maze - David Izosimov, Game Programmer">
+<meta property="og:title" content="Hollow Maze - David Izosimov, AI Engineer">
 <meta property="og:description" content="A two-player online co-op escape game in a lantern-lit stone maze, built in Unreal Engine 5 and C++ by a team of four. One player hosts, the other joins from a server browser or by IP, and they work through the maze together.">
 <meta property="og:url" content="https://www.davidizosimov.com/projects/hollow-maze/">
 <meta property="og:image" content="https://www.davidizosimov.com/assets/img/hollowmaze-logo.webp">
 <meta property="og:image:alt" content="Hollow Maze logo: gold lettering, A Cooperative Escape.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hollow Maze - David Izosimov, Game Programmer">
+<meta name="twitter:title" content="Hollow Maze - David Izosimov, AI Engineer">
 <meta name="twitter:description" content="A two-player online co-op escape game in a lantern-lit stone maze, built in Unreal Engine 5 and C++ by a team of four. One player hosts, the other joins from a server browser or by IP, and they work through the maze together.">
 <meta name="twitter:image" content="https://www.davidizosimov.com/assets/img/hollowmaze-logo.webp">
 <link rel="icon" href="/favicon-32.png" sizes="32x32">
 <link rel="icon" href="/favicon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=3.5.0">
+<link rel="stylesheet" href="/assets/css/site.css?v=3.6.0">
 </head>
 <body class="izo is-subpage">
 
@@ -41,9 +41,9 @@
 	<nav class="header-nav" aria-label="Sections">
 					<a href="/#about"><span class="roll"><span>Vision</span></span></a>
 					<a href="/#work"><span class="roll"><span>Work</span></span></a>
-					<a href="/#experience"><span class="roll"><span>Experience</span></span></a>
-					<a href="/#how-i-work"><span class="roll"><span>How I work</span></span></a>
 					<a href="/#agentic-os"><span class="roll"><span>Agentic OS</span></span></a>
+					<a href="/#how-i-work"><span class="roll"><span>How I work</span></span></a>
+					<a href="/#experience"><span class="roll"><span>Experience</span></span></a>
 					<a href="/#web"><span class="roll"><span>Web projects</span></span></a>
 					<a href="/#contact"><span class="roll"><span>Contact</span></span></a>
 				<a href="/assets/cv/David-Izosimov-CV.pdf" target="_blank" rel="noopener"><span class="roll"><span>CV</span></span></a>
@@ -74,9 +74,9 @@
 						</a>
 					</li>
 									<li style="--i:2">
-						<a href="/#experience">
+						<a href="/#agentic-os">
 							<span class="menu-num">S.03</span>
-							<span class="menu-label">Experience</span>
+							<span class="menu-label">Agentic OS</span>
 							<span class="menu-arrow"><span class="swap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></span>
 						</a>
 					</li>
@@ -88,9 +88,9 @@
 						</a>
 					</li>
 									<li style="--i:4">
-						<a href="/#agentic-os">
+						<a href="/#experience">
 							<span class="menu-num">S.05</span>
-							<span class="menu-label">Agentic OS</span>
+							<span class="menu-label">Experience</span>
 							<span class="menu-arrow"><span class="swap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></span>
 						</a>
 					</li>
@@ -174,40 +174,40 @@
 						<h2 data-split>Built for two players online</h2>
 																					<p data-reveal>Hollow Maze runs on a listen server: one player hosts, the other joins through a server browser or a direct IP address, then they meet in a lobby before the maze. A teammate built that networking layer, with replicated characters and inventory, and every interaction goes to the server through one RPC.</p>
 															<p data-reveal>That sets the rule for everything else in the game: <strong>the server owns the state, and clients only show the result.</strong> A puzzle that works in single player can still break online, because two players can push the same button at the same time and both have to see the same answer.</p>
-																														</section>
+																																										</section>
 									<section class="dive-section">
 						<span class="label-num">02</span>
 						<h2 data-split>What I built</h2>
-																			<ul data-reveal>
+																									<ul data-reveal>
 																	<li><strong>The third level&rsquo;s mirror and light-ray puzzle.</strong> Mirror pedestals that players rotate to bounce a beam of light onto receivers, with new mirror and rotation logic, the puzzle layout and props, and hooks so the light ray can drive the sequential puzzles.</li>
 																	<li><strong>Sequential button puzzles.</strong> The server checks the order of the presses; every player sees the buttons light up or flash red on a wrong press.</li>
 																	<li><strong>An out-of-bounds safety net.</strong> Checkpoints store each player&rsquo;s respawn point on the server, so falling out of the level returns you to the last checkpoint instead of ending the run.</li>
 																	<li><strong>Level 3 polish:</strong> invisible walls for the puzzle area and fixes to the control room view and countdown.</li>
 																	<li><strong>The project repository.</strong> Set up the Unreal project and Git LFS for the team.</li>
 															</ul>
-																	</section>
+																							</section>
 									<section class="dive-section">
 						<span class="label-num">03</span>
 						<h2 data-split>How the puzzles stay in sync</h2>
 																					<p data-reveal><strong>Lasting state is a replicated property.</strong> A mirror&rsquo;s rotation lives in a replicated <code>MirrorState</code> with a RepNotify: the server advances it, and each client applies the new rotation when the value arrives. Replicated properties also reach a player who connects later, which one-off events would not.</p>
 															<p data-reveal><strong>Feedback is a multicast.</strong> A button lighting up, or flashing red when the sequence resets, is sent to every machine as an <em>unreliable</em> multicast. It is purely visual, so it can afford to drop a packet, and the real puzzle state stays on the server either way.</p>
 															<p data-reveal><strong>Authority checks everywhere it matters.</strong> Interaction already arrives on the server through the character&rsquo;s RPC, but the puzzle code still checks <code>HasAuthority()</code> before changing anything, and checkpoint triggers do nothing on clients, so a stray local call can&rsquo;t put the two players out of sync.</p>
-																														</section>
+																																										</section>
 									<section class="dive-section">
 						<span class="label-num">04</span>
 						<h2 data-split>Challenges</h2>
 																					<p data-reveal><strong>Light that bounces correctly.</strong> Getting the beam to reflect off rotated mirrors, and to brighten smoothly as it charges a receiver, took several passes on the bounce direction and the brightness ramp.</p>
 															<p data-reveal><strong>Four people in one Unreal project.</strong> Unreal levels and Blueprints are binary files that don&rsquo;t merge, so we worked in feature branches and pull requests. One merge overwrote my respawn feature, and I re-applied it on top of the merged branch.</p>
-																														</section>
+																																										</section>
 							</div>
 
-			<a class="next-project" href="/projects/dog-knight/" data-reveal>
+			<a class="next-project" href="/projects/monster-hunter/" data-reveal>
 				<span class="mono next-project-label">Next project</span>
 				<span class="next-project-row">
-					<span class="next-project-title">Dog Knight</span>
+					<span class="next-project-title">Monster Hunter</span>
 					<span class="next-project-arrow" aria-hidden="true"><span class="swap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></span>
 				</span>
-				<span class="mono project-meta"><span class="nb">Unity</span> · <span class="nb">C#</span> · <span class="nb">Team of 5</span></span>
+				<span class="mono project-meta"><span class="nb">Unity 6</span> · <span class="nb">C#</span> · <span class="nb">Solo</span></span>
 			</a>
 		</div>
 	</div>
@@ -275,9 +275,9 @@
 				<span class="mono">Explore</span>
 									<a href="/#about"><span class="roll"><span>Vision</span></span></a>
 									<a href="/#work"><span class="roll"><span>Work</span></span></a>
-									<a href="/#experience"><span class="roll"><span>Experience</span></span></a>
-									<a href="/#how-i-work"><span class="roll"><span>How I work</span></span></a>
 									<a href="/#agentic-os"><span class="roll"><span>Agentic OS</span></span></a>
+									<a href="/#how-i-work"><span class="roll"><span>How I work</span></span></a>
+									<a href="/#experience"><span class="roll"><span>Experience</span></span></a>
 									<a href="/#web"><span class="roll"><span>Web projects</span></span></a>
 									<a href="/#contact"><span class="roll"><span>Contact</span></span></a>
 							</nav>
@@ -319,7 +319,7 @@
 </div>
 <div class="fps" aria-hidden="true">FPS --</div>
 
-<script src="/assets/js/site.js?v=3.5.0"></script>
+<script src="/assets/js/site.js?v=3.6.0"></script>
 </body>
 </html>
 	

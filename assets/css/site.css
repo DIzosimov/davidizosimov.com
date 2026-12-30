@@ -871,10 +871,17 @@ a.brand:hover .brand-mark { padding-inline: 12px; }
   font-size: clamp(1.2rem, 1.7vw, 1.6rem); font-weight: 700; line-height: 1.15; letter-spacing: -.03em;
 }
 .fact-list li::before { content: ""; position: absolute; left: 2px; top: .42em; width: 9px; height: 9px; border-radius: 2px; background: var(--accent); }
-/* Tools & tech: a full-width row under the other facts, its list in three columns. */
+/* "(reading & porting)" after a language: quieter, and never split over two lines. */
+.fact-aside { color: var(--muted); font-size: max(13px, .64em); font-weight: 500; letter-spacing: -.01em; white-space: nowrap; }
+/* Skills & tools: a full-width row under the other facts, its list in three columns.
+   Columns follow their longest item, so two-word skills stay on one line. */
 .facts .fact--wide { grid-column: 1 / -1; border-right: 0; }
-.fact--wide .fact-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 24px; }
+.fact--wide .fact-list { grid-template-columns: repeat(3, auto); gap: 10px 16px; }
 .fact--wide .fact-list li { font-size: clamp(1.02rem, 1.25vw, 1.22rem); letter-spacing: -.02em; }
+@media (max-width: 1279px) {
+  .fact--wide .fact-list { grid-template-columns: repeat(2, auto); column-gap: 8px; }
+  .fact--wide .fact-list li { font-size: 1rem; }
+}
 @media (max-width: 900px) {
   .facts .fact, .facts .fact--tall, .facts .fact--wide { grid-column: auto; grid-row: auto; border-right: 0; padding-left: 0; }
   .facts .fact--wide { grid-column: 1 / -1; }
@@ -882,6 +889,10 @@ a.brand:hover .brand-mark { padding-inline: 12px; }
 }
 @media (max-width: 480px) {
   .fact--wide .fact-list { grid-template-columns: 1fr; }
+}
+/* Languages sits in half the width here: two columns would run into each other. */
+@media (min-width: 481px) and (max-width: 680px) {
+  .fact--tall .fact-list { grid-template-columns: 1fr; }
 }
 
 .vision-foot {
@@ -1039,6 +1050,10 @@ a.brand:hover .brand-mark { padding-inline: 12px; }
 }
 .module-more .mono { color: rgba(255, 255, 255, .78); }
 .module-more p { font-size: 1.05rem; font-weight: 500; line-height: 1.45; }
+@media (max-width: 480px) {   /* so the longest text fits without scrolling inside the card */
+  .module-more { gap: 9px; padding-bottom: 80px; }
+  .module-more p { font-size: 1rem; line-height: 1.4; }
+}
 .module.is-open .module-more {
   visibility: visible;
   clip-path: inset(0);
@@ -1967,7 +1982,7 @@ button.slides-dot:hover > span { background: #fff; }
 .others-row {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 2.6fr) auto;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 2.6fr) 10.5rem;   /* fixed, so every row lines up */
   grid-template-areas: "title desc link" "spec desc link";
   align-items: baseline;
   gap: 8px 32px;
@@ -1977,7 +1992,8 @@ button.slides-dot:hover > span { background: #fff; }
 .others-title { grid-area: title; font-size: clamp(1.4rem, 2.4vw, 2.2rem); font-weight: 700; line-height: 1; letter-spacing: -.045em; }
 .others-spec { grid-area: spec; color: var(--accent-ink); line-height: 1.5; }
 .others-desc { grid-area: desc; color: #2C302E; line-height: 1.5; max-width: 60ch; }
-.others-link { grid-area: link; align-self: center; margin-top: 0; white-space: nowrap; }
+.others-link { grid-area: link; align-self: center; justify-self: end; margin-top: 0; white-space: nowrap; }
+.others-note { color: var(--muted); }
 .others-row::after {
   content: ""; position: absolute; left: 0; bottom: -1px; width: 100%; height: 1px;
   background: var(--accent); transform: scaleX(0); transform-origin: left;
@@ -2034,8 +2050,9 @@ button.slides-dot:hover > span { background: #fff; }
 /* v3: sections flow into each other. Each one starts in the colour the previous
    section ends in and fades into its own across its (empty) top padding, so
    there are no hard edges and no text sits on a half-faded background.
-   Page order: hero (dark) > Vision > Work > Experience (blue) > How I work (ink)
-   > Agentic OS (blue) > Web projects > Contact (ink) > footer. */
+   Page order: hero (dark) > Vision > Work > Agentic OS (blue) > How I work (ink)
+   > Experience (blue) > Web projects > Contact (ink) > footer. A blue section's
+   default fade starts from Work; #experience has its own, starting from ink. */
 :root {
   --fade: calc(var(--section-pad) * .9);
   --hero-end: #0C0F13;              /* the hero's shaded bottom edge */
@@ -2067,7 +2084,7 @@ button.slides-dot:hover > span { background: #fff; }
     radial-gradient(42% 26% at 6% 66%, rgba(31, 94, 255, .18), rgba(31, 94, 255, 0) 70%),
     linear-gradient(180deg, #F3F4F4 0, #F2F4F5 calc(var(--fade) * 0.16), #F0F2F7 calc(var(--fade) * 0.34), #EDF1FA calc(var(--fade) * 0.52), #EAEFFD calc(var(--fade) * 0.72), #E8EEFF calc(var(--fade) * 0.88), #E8EEFF var(--fade), #D3DFFF 100%);
 }
-#agentic-os {
+#experience {
   background:
     radial-gradient(48% 30% at 88% 38%, rgba(110, 155, 255, .5), rgba(110, 155, 255, 0) 70%),
     radial-gradient(42% 26% at 6% 66%, rgba(31, 94, 255, .18), rgba(31, 94, 255, 0) 70%),
@@ -2166,7 +2183,7 @@ body.izo {
     radial-gradient(42% 26% at 6% 66%, rgba(110, 155, 255, .12), rgba(110, 155, 255, 0) 70%),
     linear-gradient(180deg, #161A1F 0, #161A20 calc(var(--fade) * 0.16), #141922 calc(var(--fade) * 0.34), #121825 calc(var(--fade) * 0.52), #101828 calc(var(--fade) * 0.72), #0F172A calc(var(--fade) * 0.88), #0F172A var(--fade), #0C1426 100%);
 }
-#agentic-os {
+#experience {
   background:
     radial-gradient(48% 30% at 88% 38%, rgba(31, 94, 255, .26), rgba(31, 94, 255, 0) 70%),
     radial-gradient(42% 26% at 6% 66%, rgba(110, 155, 255, .12), rgba(110, 155, 255, 0) 70%),
@@ -2231,6 +2248,60 @@ body.izo {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .06);
   color: rgba(255, 255, 255, .86); font-size: 12px; letter-spacing: .06em; align-self: center;
 }
+
+/* ------------------------------ v3.6: the AI projects' own page elements */
+
+/* A hairline round every cover, so a dark screenshot reads as a picture on the
+   dark page. Screenshots taller than the window keep their top edge. */
+.dive-media-frame { position: relative; }
+.dive-media-frame::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line); pointer-events: none; }
+.dive-media-frame > picture { display: block; }
+.dive-media-frame > img, .dive-media-frame > picture > img { object-position: 50% 0; }
+
+/* Before/after slider (Squlpt). Two pictures stacked and split at --x: "after"
+   sets the height, "before" lies on top, clipped at the split, so its label
+   goes with it. site.js moves --x. */
+.compare { --x: 50%; position: relative; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.js .compare { cursor: ew-resize; }
+.compare-side--before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.compare-side--before img { height: 100%; }
+.compare-tag {
+  position: absolute; bottom: 12px; left: 12px; padding: 6px 8px 5px; border-radius: 3px;
+  background: rgba(17, 20, 24, .84); color: #fff; font-size: 11px;
+}
+.compare-side--after .compare-tag { left: auto; right: 12px; }
+.compare-range { position: absolute; inset: auto 0 0; opacity: 0; pointer-events: none; }
+.compare-line { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; }
+.compare-handle {
+  position: absolute; top: 50%; left: 50%; display: grid; place-items: center;
+  width: clamp(40px, 4vw, 54px); aspect-ratio: 1; border-radius: 50%;
+  background: var(--accent); color: #fff; transform: translate(-50%, -50%);
+}
+.compare-handle svg { width: 52%; height: 52%; }
+.compare-range:focus-visible + .compare-line .compare-handle { outline: 2px solid #fff; box-shadow: 0 0 0 5px var(--ink); }
+html:not(.js) :is(.compare-range, .compare-handle) { display: none; }
+
+/* Numbered steps: the Agentic OS principle rows, inside a project page. */
+.dive-section .principles { margin: 4px 0 16px; }
+.dive-section .principles li { padding: 15px 0; }
+.dive-section .principles li::before { content: none; }
+.dive-section .principles span:not(.mono) { color: inherit; font-size: 1.02rem; line-height: 1.5; }
+
+/* Two bars to scale (Overheal's Python and Rust times). --w is the share of the
+   longest bar; the 8rem keeps room for the value beside it. */
+.bars { margin: 26px 0 16px; }
+.bars figcaption { color: var(--muted); font-size: .98rem; line-height: 1.45; }
+.bars dl { display: grid; gap: 12px; margin: 16px 0 0; }
+.bars dl > div { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); align-items: center; }
+.bars dt { font-weight: 600; }
+.bars dd { display: flex; align-items: center; gap: 10px; margin: 0; font-weight: 600; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bars dd::before {
+  content: ""; flex: none; width: calc((100% - 8rem) * var(--w)); min-width: 3px; height: 20px;
+  border-radius: 0 4px 4px 0; background: #6D7071; transform-origin: 0 50%;
+}
+.bars .is-lead dd::before { background: var(--accent-light); }
+.js .bars dd::before { transform: scaleX(0); transition: transform 1.2s var(--ease-cm) .3s; }
+.js .bars.is-in dd::before { transform: none; }
 
 /* ------------------------------------------------------ reduced motion */
 
